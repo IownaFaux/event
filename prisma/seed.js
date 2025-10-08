@@ -1,5 +1,5 @@
-import { PrismaClient } from "@prisma/client";
-import "dotenv/config";
+/* eslint-disable @typescript-eslint/no-require-imports */
+const { PrismaClient } = require("@prisma/client");
 
 const prisma = new PrismaClient();
 
@@ -16,6 +16,8 @@ async function seed() {
     const authorizedUserData = {
       email: process.env.SUPEREMAIL,
       role: "admin",
+      group: "System",
+      department: "BIA",
     };
 
     // Check if the authorized user already exists
@@ -45,6 +47,8 @@ async function seed() {
       const additionalUserData = {
         email: "matthew150612@gmail.com",
         role: "admin",
+        group: "System",
+        department: "IT",
       };
 
       const existingAdditionalUser = await prisma.authorizedUsers.findUnique({
@@ -77,4 +81,4 @@ async function seed() {
   }
 }
 
-seed();
+seed(); 
