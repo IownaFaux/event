@@ -1,16 +1,23 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { PrismaClient } = require("@prisma/client");
 
 const prisma = new PrismaClient();
-require("dotenv");
 
 async function seed() {
   try {
     // Seed data for AuthorizedUsers
     // console.log(`SUPEREMAIL: ${process.env.SUPEREMAIL}`);
 
+    if (!process.env.SUPEREMAIL) {
+      console.error("SUPEREMAIL environment variable is not set");
+      return;
+    }
+
     const authorizedUserData = {
       email: process.env.SUPEREMAIL,
       role: "admin",
+      group: "System",
+      department: "BIA",
     };
 
     // Check if the authorized user already exists
@@ -40,6 +47,8 @@ async function seed() {
       const additionalUserData = {
         email: "matthew150612@gmail.com",
         role: "admin",
+        group: "System",
+        department: "IT",
       };
 
       const existingAdditionalUser = await prisma.authorizedUsers.findUnique({
@@ -72,4 +81,4 @@ async function seed() {
   }
 }
 
-seed();
+seed(); 
